@@ -13,4 +13,19 @@
  *  - php 1-2.php
  */
 // ここから実装してください
+$a = "10";
+$b = "3.5";
+$c = "foo";
 
+$sum = 0;
+foreach ([$a, $b, $c] as $val) {
+    if (is_numeric($val)) {
+        $sum += (float)$val;
+    }
+}
+echo $sum . "\n";  
+
+echo gettype($a) . "\n";
+echo gettype($b) . "\n";
+echo gettype($c) . "\n";
+?>

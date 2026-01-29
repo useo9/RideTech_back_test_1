@@ -21,3 +21,22 @@
  */
 // ここから実装してください
 
+function getIn(array $arr, string $path, $default = null) {
+    $keys = explode('.', $path);
+    $current = $arr;
+
+    foreach ($keys as $key) {
+        if (!is_array($current) || !array_key_exists($key, $current)) {
+            return $default;
+        }
+        $current = $current[$key];
+    }
+
+    return $current;
+}
+
+$data = ['user'=>['profile'=>['name'=>'Mika']]];
+
+echo getIn($data, 'user.profile.name', 'NA'), "\n";
+echo getIn($data, 'user.address.city', 'NA'), "\n";
+?>  

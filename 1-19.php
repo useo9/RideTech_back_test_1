@@ -17,3 +17,21 @@
  */
 // ここから実装してください
 
+function sumWithTax(array $prices, float $tax): int {
+    $sum = 0;
+
+    foreach ($prices as $price) {
+        if (is_numeric($price)) {
+            $withTax = round($price * (1 + $tax));
+            $sum += $withTax;
+        }
+    }
+
+    return $sum;
+}
+
+echo sumWithTax(
+    [100, "200", "x", 50],
+    0.1
+    ), "\n";
+    ?>  

@@ -12,6 +12,12 @@
  *  - php 1-7.php
  */
 // ここから関数を定義してください
+function avgOf(array $xs): float {
+        $nums = array_filter($xs, 'is_numeric');
+        return $nums ? array_sum($nums) / count($nums) : 0.0;
+    }
 
 // ここから表示処理を実装してください（テスト呼び出し）
-
+$xs = [1,"2","x",3.0];
+echo number_format(avgOf($xs), 1) . "\n";
+?>  

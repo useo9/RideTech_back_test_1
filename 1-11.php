@@ -23,4 +23,30 @@
  *  - php 1-11.php
  */
 // ここから実装してください
+function arrayWithout(array $src, array $remove): array {
+    $result = [];
 
+    for ($i = 0; $i < count($src); $i++) {
+        $keep = true;
+
+        for ($j = 0; $j < count($remove); $j++) {
+            if ($src[$i] === $remove[$j]) {
+                $keep = false;
+                break;
+            }
+        }
+
+        if ($keep) {
+            $result[] = $src[$i];
+        }
+    }
+
+    return $result; 
+}
+
+$result = arrayWithout(
+    [10, "10", 20, 10, 30], 
+    [10]
+);
+print_r($result);
+?> 

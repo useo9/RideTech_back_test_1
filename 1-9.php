@@ -14,6 +14,24 @@
  *  - php 1-9.php
  */
 // ここから関数を定義してください
+function filterAdults(array $users): string {
+    $names = [];
+
+    foreach ($users as $user) {
+        if ($user['age'] >= 20) {
+            $names[] = $user['name'];  
+        }
+    }
+
+    return implode(",", $names); 
+}
 
 // ここから表示処理を実装してください（テスト呼び出し）
+$date = [
+    ['name'=> 'Taro','age'=>19],
+    ['name'=>'Mika','age'=>22],
+    ['name'=>'Ken','age'=>20]
+];
 
+echo filterAdults($date) . "\n";
+?>  

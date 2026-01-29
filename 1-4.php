@@ -10,4 +10,12 @@
  *  - php 1-4.php
  */
 // ここから実装してください
+$user = [
+    'name'=>'Taro',
+    'age'=>20,
+    'email'=>'taro@example.com'];
 
+foreach($user as $key=> $value){
+    echo $key . ": ". $value . "\n";
+}
+?>  

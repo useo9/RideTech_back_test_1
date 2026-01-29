@@ -23,3 +23,31 @@
  */
 // ここから実装してください
 
+function countByDomain(array $emails): array {
+    $counts = [];
+
+    foreach ($emails as $email) {
+        if (substr_count($email, "@") !== 1) continue; 
+
+        list(, $domain) = explode("@", $email);
+        $counts[$domain] = ($counts[$domain] ?? 0) + 1;
+    }
+
+    uksort($counts, function($a, $b) use ($counts) {
+        if ($counts[$b] === $counts[$a]) return $a <=> $b;
+        return $counts[$b] <=> $counts[$a];
+    });
+
+    return $counts;
+}
+
+$emails = [
+    'a@x.com',
+    'b@y.com',
+    'c@x.com',
+    'bad',
+    'd@z.com',
+    'e@x.com'
+];
+print_r(countByDomain($emails));
+?> 

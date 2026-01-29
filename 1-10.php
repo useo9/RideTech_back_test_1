@@ -27,6 +27,47 @@
  *  - php 1-10.php
  */
 // ここから関数を定義してください
+function topByTotal(array $orders, int $topN): string {
+    $totals = [];
+    
+    foreach ($orders as $order) {
+        if (is_numeric($order['total'])) {
+            $totals[$order['user']] = ($totals[$order['user']] ?? 0) + $order['total'];
+        }
+    }
+    
+    uksort($totals, function($a, $b) use ($totals) {
+        if ($totals[$b] === $totals[$a]) return $a <=> $b;
+        return $totals[$b] <=> $totals[$a];
+    });
+
+    $top = array_slice($totals, 0, $topN, true);
+
+    $result = [];
+    foreach ($top as $user => $total) {
+        $result[] = "{$user}: {$total}";
+    }
+
+    return implode(",", $result);
+}
+
 
 // ここから表示処理を実装してください（テスト呼び出し）
+$orders = [
+    ['user'=>'Taro','total'=>100],
+    ['user'=>'Mika','total'=>'120'],
+    ['user'=>'Taro','total'=>50],
+    ['user'=>'Ken','total'=>'x'],
+    ['user'=>'Yuki','total'=>200],
+    ['user'=>'Mika','total'=>'30'],
+    ['user'=>'Ken','total'=>70],
+    ['user'=>'Taro','total'=>'20'],
+    ['user'=>'Yuki','total'=>'abc'],
+    ['user'=>'Hana','total'=>150]
+];
+
+echo topByTotal($orders, 3) . "\n";
+?>  
+
+
 

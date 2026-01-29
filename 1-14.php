@@ -49,4 +49,36 @@
  */
 
 // ここから実装してください
+function transpose(array $matrix): array {
+    if (empty($matrix)) return [];
 
+    $rowLen = count($matrix[0]);
+    foreach ($matrix as $row) {
+        if (count($row) !== $rowLen) return [];
+    }
+
+    $transposed = [];
+    for ($i = 0; $i < $rowLen; $i++) {
+        $newRow = [];
+        foreach ($matrix as $row) {
+            $newRow[] = $row[$i];
+        }
+        $transposed[] = $newRow;
+    }
+
+    return $transposed;
+}
+
+$matrices = [
+    [[1,2,3],[4,5,6]], 
+    [],                
+    [[1,2,3],[4,5]]  
+];
+
+foreach ($matrices as $mat) {
+    $res = transpose($mat);
+    if (!empty($res)) {  
+        print_r($res);
+    }
+}
+?>

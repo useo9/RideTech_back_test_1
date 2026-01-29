@@ -18,3 +18,18 @@
  */
 // ここから実装してください
 
+function makeCounter(int $start = 0, int $step = 1): callable {
+    $x = $start;
+
+    return function () use (&$x, $step) {
+        $current = $x;
+        $x += $step;
+        return $current;
+    };
+}
+
+$c = makeCounter(10, 2);
+echo $c(), "\n"; // 10
+echo $c(), "\n"; // 12
+echo $c(), "\n"; // 14
+?>  

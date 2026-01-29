@@ -26,4 +26,25 @@
  *  - php 1-12.php
  */
 // ここから実装してください
+function uniqueStable(array $xs): array {
+    $result = [];
 
+    foreach ($xs as $x) {
+        $exists = false;
+        foreach ($result as $r) {
+            if ($r === $x) { 
+                $exists = true;
+                break;
+            }
+        }
+        if (!$exists) {
+            $result[] = $x;
+        }
+    }
+
+    return $result;
+}
+
+$xs = [1, "1", 1, 2, 2, "2"];
+var_dump(uniqueStable($xs));
+?> 

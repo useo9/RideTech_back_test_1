@@ -11,4 +11,16 @@
  *  - php 1-8.php
  */
 // ここから実装してください
+$matrix = [
+    [1,2,3],
+    [4,5,6],
+    [7,8,9]
+];
 
+foreach ($matrix as $rowIdx => $row) {
+    echo implode(" ", $row) . "\n";
+    
+    $sum = array_sum($row);
+    echo "row{$rowIdx}: sum=$sum\n";
+}
+?>  

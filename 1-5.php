@@ -12,3 +12,13 @@
  */
 // ここから実装してください
 
+$fruits = ['apple','banana','orange'];
+
+for ($i = 0; $i < count($fruits); $i++) {
+    echo $i . ":" . $fruits[$i] . "\n";
+}
+
+foreach($fruits as $f){
+    echo $f ."\n";
+}
+?>  
